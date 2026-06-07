@@ -134,6 +134,9 @@ export const userApi = {
   getAll: async (): Promise<User[]> => {
     return apiCall('/user', 'GET');
   },
+  update: async (userId: string, updates: any): Promise<User> => {
+    return apiCall(`/user/${userId}`, 'PUT', updates);
+  },
   cancelSubscription: async (_userId: string): Promise<void> => {
     throw new Error('Cancel subscription is not supported by the server API');
   },
@@ -152,8 +155,11 @@ export const paymentApi = {
       return [];
     }
   },
-  createSimple: async (subscriptionId: string, amount: number) => {
-    return apiCall('/payment/start', 'POST', { subscriptionId, amount });
+  createSimple: async (subscriptionId: string, amount: number, userData?: any) => {
+    const body: any = { subscriptionId, amount };
+    if (userData?.phone) body.phone = userData.phone;
+    if (userData?.address) body.address = userData.address;
+    return apiCall('/payment/start', 'POST', body);
   },
   getAllPayments: async (): Promise<any[]> => {
     return apiCall('/payment/all', 'GET');

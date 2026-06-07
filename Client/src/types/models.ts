@@ -23,8 +23,10 @@ export interface User {
   fullName: string;
   email: string;
   isAdmin: boolean;
+  phone?: string;
   address?: Address | string;
   subscription?: SubscriptionPlan | string;
+  subscriptionType?: 'home' | 'email';
   subscriptionStart?: Date;
   subscriptionEnd?: Date;
   createdAt?: Date;

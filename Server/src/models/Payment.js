@@ -14,26 +14,6 @@ const paymentSchema = new mongoose.Schema(
       required: true,
     },
 
-      edition: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Edition",
-      },
-
-      amount: {
-        type: Number,
-        default: 1,
-      },
-
-      billingType: {
-        type: String,
-        enum: ["immediate", "deferred"],
-        default: "immediate",
-      },
-
-      billingScheduleRef: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "BillingSchedule",
-      },
 
     status: {
       type: String,

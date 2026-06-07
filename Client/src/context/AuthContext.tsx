@@ -13,6 +13,7 @@ interface AuthContextType {
   logout: () => void;
   updatePaymentMethod: (paymentMethod: PaymentMethod) => Promise<void>;
   updateSubscription: (subscriptionPlan: SubscriptionPlan) => Promise<void>;
+  updateUser: (updates: Partial<User>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -21,13 +22,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [subscription, setSubscription] = useState<SubscriptionPlan | null>(null);
   const [paymentMethod, setPaymentMethodState] = useState<PaymentMethod | null>(null);
-
-  const getCurrentUserId = (): string | null => {
-    const token = localStorage.getItem('accessToken');
-    if (!token) return null;
-    const payload = parseJwt(token);
-    return payload?.id || payload?._id || null;
-  };
 
   const loadSavedPaymentMethod = (userId: string): PaymentMethod | null => {
     try {
@@ -193,6 +187,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setSubscription(subscriptionPlan);
   };
 
+  const updateUser = async (updates: Partial<User>) => {
+    const userId = user?.id || user?._id;
+    if (!userId) throw new Error('User ID not found');
+    
+    try {
+      const { userApi } = await import('../services/api');
+      const updatedUser = await userApi.update(userId, updates);
+      setUser(updatedUser as User);
+    } catch (error) {
+      console.error('Update user failed:', error);
+      throw error;
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -206,6 +214,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         logout,
         updatePaymentMethod,
         updateSubscription,
+        updateUser,
       }}
     >
       {children}

@@ -48,25 +48,27 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center p-4">
+    <div dir="rtl" className="min-h-screen bg-gradient-to-br from-gray-900 to-purple-900 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
-          {isLogin ? 'התחברות' : 'הרשמה'}
-        </h1>
-        <p className="text-center text-gray-600 mb-6">
-          {isLogin ? 'בחזרה לאפליקציה' : 'צור חשבון חדש'}
-        </p>
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            {isLogin ? 'התחברות' : 'הרשמה'}
+          </h1>
+          <p className="text-gray-600">
+            {isLogin ? 'ברוכים הבאים חזרה' : 'צור חשבון חדש להתחיל'}
+          </p>
+        </div>
 
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
+          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-6 text-sm">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {!isLogin && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
                 שם מלא
               </label>
               <input
@@ -75,14 +77,14 @@ export const AuthPage: React.FC = () => {
                 value={formData.fullName}
                 onChange={handleChange}
                 placeholder="הזן את שמך"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
                 required={!isLogin}
               />
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               דוא"ל
             </label>
             <input
@@ -91,13 +93,13 @@ export const AuthPage: React.FC = () => {
               value={formData.email}
               onChange={handleChange}
               placeholder="your@email.com"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               סיסמא
             </label>
             <input
@@ -106,14 +108,14 @@ export const AuthPage: React.FC = () => {
               value={formData.password}
               onChange={handleChange}
               placeholder="הזן סיסמא חזקה"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
               required
             />
           </div>
 
           {!isLogin && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
                 אימות סיסמא
               </label>
               <input
@@ -122,17 +124,17 @@ export const AuthPage: React.FC = () => {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 placeholder="אשר את הסיסמא"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
                 required={!isLogin}
               />
             </div>
           )}
 
           {isLogin && (
-            <div className="flex justify-end">
+            <div className="text-right">
               <button
                 type="button"
-                className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                className="text-purple-600 hover:text-purple-700 text-sm font-semibold"
               >
                 שכחת סיסמא?
               </button>
@@ -142,13 +144,13 @@ export const AuthPage: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200 disabled:opacity-50"
+            className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold py-2.5 px-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-200 disabled:opacity-50 mt-6"
           >
             {loading ? 'טוען...' : isLogin ? 'התחבר' : 'הרשם'}
           </button>
         </form>
 
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center text-sm">
           <p className="text-gray-600">
             {isLogin ? 'אין לך חשבון?' : 'כבר יש לך חשבון?'}{' '}
             <button
@@ -158,7 +160,7 @@ export const AuthPage: React.FC = () => {
                 setError('');
                 setFormData({ fullName: '', email: '', password: '', confirmPassword: '', idAdmin: false });
               }}
-              className="text-blue-600 hover:text-blue-800 font-medium"
+              className="text-purple-600 hover:text-purple-700 font-semibold"
             >
               {isLogin ? 'הרשם כאן' : 'התחבר כאן'}
             </button>

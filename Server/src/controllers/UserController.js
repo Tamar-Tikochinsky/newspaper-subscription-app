@@ -1,10 +1,12 @@
 import User from "../models/User.js";
+import Address from "../models/Address.js";
 
 // GET – כל המשתמשים (Admin בלבד)
 export const getUsers = async (req, res) => {
     try {
         const users = await User.find()
-               .select("-password");
+               .select("-password")
+               .populate('address');
         res.json(users);
     } catch (err) {
         res.status(500).json({ message: err.message });
@@ -19,7 +21,8 @@ export const getUserById = async (req, res) => {
         }
 
         const user = await User.findById(req.params.id)
-            .select("-password");
+            .select("-password")
+            .populate('address');
 
         if (!user) {
             return res.status(404).json({ message: "User not found" });
@@ -40,14 +43,28 @@ export const updateUser = async (req, res) => {
 
         const allowedUpdates = {
             fullName: req.body.fullName,
-            address: req.body.address
+            phone: req.body.phone,
         };
+
+        // Handle address creation/update
+        if (req.body.address && Object.keys(req.body.address).length > 0) {
+            const { city, street, houseNumber, zipCode } = req.body.address;
+            
+            // Create new address document
+            const newAddress = await Address.create({
+                city,
+                street,
+                houseNumber,
+                zipCode,
+            });
+            allowedUpdates.address = newAddress._id;
+        }
 
         const updatedUser = await User.findByIdAndUpdate(
             req.params.id,
             allowedUpdates,
             { new: true }
-        ).select("-password");
+        ).select("-password").populate('address');
 
         if (!updatedUser) {
             return res.status(404).json({ message: "User not found" });

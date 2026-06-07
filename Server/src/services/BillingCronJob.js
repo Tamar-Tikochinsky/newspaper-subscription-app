@@ -1,23 +1,10 @@
 import cron from "node-cron";
-import { processPendingCharges } from "./DeferredBilling.js";
 
 /**
- * Start a cron job that processes deferred billing charges.
- * Default: runs daily at 02:00.
- * Adjust the cron expression as needed.
+ * Billing cron job is disabled because deferred edition billing and related models were removed.
  */
-export const startBillingCronJob = (cronExpr = "0 2 * * *") => {
-  cron.schedule(cronExpr, async () => {
-    console.log("[BillingCron] Running deferred billing job...");
-    try {
-      const result = await processPendingCharges();
-      console.log("[BillingCron] Result:", result.processed, "processed");
-    } catch (err) {
-      console.error("[BillingCron] Error processing deferred billing:", err);
-    }
-  });
-
-  console.log(`[BillingCron] Scheduled with cron expression: ${cronExpr}`);
+export const startBillingCronJob = () => {
+  console.log("[BillingCron] Disabled: deferred billing is no longer supported.");
 };
 /**
  * CRON JOB SETUP - Run this periodically to process pending charges

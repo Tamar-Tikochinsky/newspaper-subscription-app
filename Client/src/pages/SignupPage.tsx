@@ -59,26 +59,23 @@ export function SignupPage() {
   };
 
   return (
-  <div className="min-h-screen bg-gradient-to-br from-cyan-600 to-purple-900 flex items-center justify-center p-4">
+  <div dir="rtl" className="min-h-screen bg-gradient-to-br from-gray-900 to-purple-900 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
-        <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">
-          הרשמה
-        </h1>
-        <p className="text-center text-gray-600 mb-6">
-          צרו חשבון חדש כדי להתחיל.
-          לאחר ההרשמה, התחברו כדי להזין פרטי תשלום.
-        </p>
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">הרשמה</h1>
+          <p className="text-gray-600 text-sm">צרו חשבון חדש כדי להתחיל</p>
+        </div>
 
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
+          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-6 text-sm">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {/* Name Field */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               שם מלא
             </label>
             <input
@@ -87,14 +84,14 @@ export function SignupPage() {
               value={formData.name}
               onChange={handleChange}
               placeholder="הזן את שמך"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
               disabled={loading}
             />
           </div>
 
           {/* Email Field */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               דוא"ל
             </label>
             <input
@@ -103,14 +100,14 @@ export function SignupPage() {
               value={formData.email}
               onChange={handleChange}
               placeholder="your@email.com"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
               disabled={loading}
             />
           </div>
 
           {/* Password Field */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               סיסמה
             </label>
             <input
@@ -119,14 +116,14 @@ export function SignupPage() {
               value={formData.password}
               onChange={handleChange}
               placeholder="הזן סיסמא חזקה"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
               disabled={loading}
             />
           </div>
 
           {/* Confirm Password Field */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               אשרו סיסמה
             </label>
             <input
@@ -135,7 +132,7 @@ export function SignupPage() {
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="הזן את הסיסמה שוב"
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition"
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition text-right"
               disabled={loading}
             />
           </div>
@@ -144,20 +141,20 @@ export function SignupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold py-2 px-4 rounded-lg hover:from-cyan-700 hover:to-purple-700 transition duration-200 disabled:opacity-50"
+            className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold py-2.5 px-4 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-200 disabled:opacity-50 mt-6"
           >
             {loading ? 'מתבצעת הרשמה...' : 'הרשמו'}
           </button>
         </form>
 
         {/* Login Link */}
-        <div className="mt-6 text-center">
+        <div className="mt-6 text-center text-sm">
           <p className="text-gray-600">
             כבר יש לכם חשבון?{' '}
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="text-cyan-600 hover:text-purple-600 font-medium"
+              className="text-purple-600 hover:text-purple-700 font-semibold"
             >
               התחברו כאן
             </button>
@@ -169,9 +166,9 @@ export function SignupPage() {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="text-gray-600 hover:text-gray-800 text-sm font-medium"
+            className="text-gray-600 hover:text-gray-700 text-sm font-medium"
           >
-            חזרו לדף הבית
+            ← חזרו לדף הבית
           </button>
         </div>
       </div>
