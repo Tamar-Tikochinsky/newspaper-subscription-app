@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { PaymentMethod } from '../types/models';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { FaCreditCard, FaHome, FaNewspaper, FaShieldAlt, FaSignOutAlt, FaUser } from 'react-icons/fa';
 
 export const DashboardPage: React.FC = () => {
   const { user, logout, paymentMethod, updatePaymentMethod, updateUser } = useAuth();
@@ -108,92 +109,82 @@ export const DashboardPage: React.FC = () => {
   }, [activeTab]);
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gray-50">
-      {/* Navigation Bar */}
-      <nav className="bg-white shadow-md border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <h1 className="text-xl font-bold text-purple-700">Plus Minus</h1>
+    <div dir="rtl" className="min-h-screen bg-[linear-gradient(135deg,#f5f3ff_0%,#eff6ff_45%,#f8fafc_100%)] text-slate-800">
+      <nav className="sticky top-0 z-20 border-b border-white/70 bg-white/80 backdrop-blur-xl shadow-sm">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-200"><FaNewspaper /></div>
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-purple-500">Dashboard</p>
+              <h1 className="text-xl font-black text-slate-900">Plus Minus</h1>
             </div>
-            <div className="flex items-center gap-4">
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate('/')}
+              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700"
+            >
+              <span className="inline-flex items-center gap-1"><FaHome /> דף הבית</span>
+            </button>
+            <div className="relative">
               <button
-                onClick={() => navigate('/')}
-                className="text-gray-700 hover:text-purple-600 font-medium transition text-sm"
+                onClick={() => setShowMenu(!showMenu)}
+                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-purple-200 hover:bg-purple-50"
               >
-                דף הבית
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 to-blue-600 text-white"><FaUser /></span>
+                <span>{user?.fullName}</span>
               </button>
-              <div className="relative">
-                <button
-                  onClick={() => setShowMenu(!showMenu)}
-                  className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg text-sm"
-                >
-                  <span>👤</span>
-                  <span>{user?.fullName}</span>
-                </button>
-                {showMenu && (
-                  <div className="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-10">
-                    <button
-                      onClick={handleLogout}
-                      className="w-full text-right px-4 py-2 hover:bg-gray-100 text-red-600 border-t rounded-lg text-sm"
-                    >
-                      🚪 התנתק
-                    </button>
-                  </div>
-                )}
-              </div>
+              {showMenu && (
+                <div className="absolute left-0 mt-2 w-52 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full rounded-xl px-4 py-2 text-right text-sm font-semibold text-rose-600 transition hover:bg-rose-50"
+                  >
+                    <span className="inline-flex items-center gap-2"><FaSignOutAlt /> התנתק</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Tabs */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-8">
+      <div className="border-b border-white/60 bg-white/60 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl gap-2 px-4 py-4 sm:px-6 lg:px-8">
+          {['profile', 'subscription', 'billing'].map((tab) => (
             <button
-              onClick={() => setActiveTab('profile')}
-              className={`py-4 px-2 font-medium border-b-2 transition text-sm ${
-                activeTab === 'profile'
-                  ? 'border-purple-600 text-purple-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-800'
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                activeTab === tab
+                  ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-200'
+                  : 'bg-white text-slate-600 hover:bg-purple-50 hover:text-purple-700'
               }`}
             >
-              👤 פרופיל
+              {tab === 'profile' && <span className="inline-flex items-center gap-1"><FaUser /> פרופיל</span>}
+              {tab === 'subscription' && <span className="inline-flex items-center gap-1"><FaNewspaper /> המנוי שלי</span>}
+              {tab === 'billing' && <span className="inline-flex items-center gap-1"><FaCreditCard /> תשלומים</span>}
             </button>
-            <button
-              onClick={() => setActiveTab('subscription')}
-              className={`py-4 px-2 font-medium border-b-2 transition text-sm ${
-                activeTab === 'subscription'
-                  ? 'border-purple-600 text-purple-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-800'
-              }`}
-            >
-              📰 המנוי שלי
-            </button>
-            <button
-              onClick={() => setActiveTab('billing')}
-              className={`py-4 px-2 font-medium border-b-2 transition text-sm ${
-                activeTab === 'billing'
-                  ? 'border-purple-600 text-purple-600'
-                  : 'border-transparent text-gray-600 hover:text-gray-800'
-              }`}
-            >
-              💳 תשלומים
-            </button>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Profile Tab */}
         {activeTab === 'profile' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Profile Card */}
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow-lg p-8">
-                <h2 className="text-2xl font-bold text-gray-800 mb-6">📋 פרטי החשבון</h2>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-3xl border border-white/80 bg-white/90 p-8 shadow-xl shadow-purple-100 backdrop-blur-xl">
+              <div className="mb-8 flex items-start justify-between gap-4 rounded-3xl bg-gradient-to-r from-purple-700 via-violet-700 to-blue-700 p-6 text-white shadow-lg shadow-purple-200">
+                <div>
+                  <p className="text-sm uppercase tracking-[0.35em] text-purple-100">פרופיל אישי</p>
+                  <h2 className="mt-2 text-2xl font-black">שלום, {user?.fullName}</h2>
+                  <p className="mt-1 text-sm text-purple-100">כאן תוכל לעקוב אחרי המנוי, התשלום והפרטים האישיים.</p>
+                </div>
+                <div className="rounded-2xl bg-white/15 px-4 py-3 text-right text-sm backdrop-blur-md">
+                  <p className="text-purple-100">סטטוס</p>
+                  <p className="text-xl font-black text-white">פעיל</p>
+                </div>
+              </div>
                 
                 {profileUpdated && (
                   <div className="mb-4 p-4 bg-green-100 text-green-700 rounded-lg">
@@ -320,33 +311,36 @@ export const DashboardPage: React.FC = () => {
                   )}
                 </div>
               </div>
-            </div>
-            {/* Account Status */}
-            <div>
-              <div className="bg-white rounded-lg shadow-lg p-8">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">📊 מצב החשבון</h3>
-                <div className="space-y-4">
-                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                    <p className="text-sm text-gray-600 mb-1">סטטוס</p>
-                    <p className="text-lg font-bold text-green-600">✅ פעיל</p>
+            <div className="space-y-6">
+              <div className="rounded-3xl border border-white/80 bg-white/90 p-6 shadow-xl shadow-purple-100 backdrop-blur-xl">
+                <h3 className="text-xl font-black text-slate-900">📊 מצב החשבון</h3>
+                <div className="mt-5 space-y-4">
+                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-4">
+                    <p className="text-sm text-emerald-700">סטטוס</p>
+                    <p className="text-xl font-black text-emerald-600">✅ פעיל</p>
                   </div>
-                  <div className="p-4 bg-cyan-50 rounded-lg border border-cyan-200">
-                    <p className="text-sm text-gray-600 mb-1">חברות</p>
-                    <p className="text-lg font-bold text-purple-600">🔒 עמיד</p>
+                  <div className="rounded-2xl border border-violet-100 bg-violet-50 p-4">
+                    <p className="text-sm text-violet-700">חברות</p>
+                    <p className="text-xl font-black text-violet-700"><span className="inline-flex items-center gap-1"><FaShieldAlt /> עמיד</span></p>
+                  </div>
+                  <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+                    <p className="text-sm text-blue-700">תשלום הבא</p>
+                    <p className="text-xl font-black text-blue-700">₪79 לחודש</p>
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         )}
 
         {/* Subscription Tab */}
         {activeTab === 'subscription' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6">📰 המנויים שלי</h2>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="rounded-3xl border border-white/80 bg-white/90 p-8 shadow-xl shadow-purple-100 backdrop-blur-xl">
+              <h2 className="text-2xl font-black text-slate-900">📰 המנויים שלי</h2>
               <div className="space-y-4">
-                <div className="border-2 border-purple-500 rounded-lg p-6 bg-purple-50">
+                <div className="rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50 via-violet-50 to-blue-50 p-6 shadow-inner shadow-purple-100">
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <h3 className="text-xl font-bold text-gray-800">פרימיום</h3>
@@ -379,8 +373,8 @@ export const DashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <h3 className="text-lg font-bold text-gray-800 mb-4">📚 תכנים זמינים</h3>
+            <div className="rounded-3xl border border-white/80 bg-white/90 p-8 shadow-xl shadow-purple-100 backdrop-blur-xl">
+              <h3 className="text-xl font-black text-slate-900">📚 תכנים זמינים</h3>
               <ul className="space-y-3">
                 <li className="flex items-center gap-2 text-gray-700">
                   <span className="text-purple-600">✓</span> גישה מלאה לכל המאמרים
@@ -404,12 +398,11 @@ export const DashboardPage: React.FC = () => {
 
         {/* Billing Tab */}
         {activeTab === 'billing' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-                <h2 className="text-2xl font-bold text-gray-800 mb-6">💳 פרטי התשלום</h2>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-3xl border border-white/80 bg-white/90 p-8 shadow-xl shadow-purple-100 backdrop-blur-xl">
+              <h2 className="text-2xl font-black text-slate-900">💳 פרטי התשלום</h2>
                 
-                <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg p-8 text-white mb-8">
+                <div className="mb-8 rounded-3xl bg-gradient-to-r from-purple-700 via-violet-700 to-blue-700 p-8 text-white shadow-xl shadow-purple-200">
                   <p className="text-sm opacity-75 mb-2">מספר כרטיס</p>
                   <p className="text-2xl font-bold mb-8">
                     {cardForm.cardNumber
@@ -489,12 +482,11 @@ export const DashboardPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </div>
 
             {/* Payment Summary */}
             <div>
-              <div className="bg-white rounded-lg shadow-lg p-8">
-                <h3 className="text-lg font-bold text-gray-800 mb-4">📊 סיכום תשלומים</h3>
+              <div className="rounded-3xl border border-white/80 bg-white/90 p-8 shadow-xl shadow-purple-100 backdrop-blur-xl">
+                <h3 className="text-xl font-black text-slate-900">📊 סיכום תשלומים</h3>
                 {loadingPayments ? (
                   <p>טוען...</p>
                 ) : payments.length === 0 ? (
